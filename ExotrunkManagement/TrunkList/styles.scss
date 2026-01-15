@@ -1,0 +1,524 @@
+// =============================================================================
+// TrunkList Styles - Figma-Quality Design
+// =============================================================================
+
+@import '../shared/styles/base.scss';
+
+.trunk-list-container {
+    @extend .exo-page;
+    animation: fadeIn $transition-normal;
+
+    // Page Header Section
+    .page-header-section {
+        margin-bottom: $space-6;
+        padding-bottom: $space-5;
+        border-bottom: 1px solid $grey;
+
+        .page-title-row {
+            display: flex;
+            align-items: center;
+            gap: $space-3;
+            margin-bottom: $space-2;
+        }
+
+        .page-title {
+            font-family: $font-family-display;
+            font-size: $font-size-3xl;
+            font-weight: $font-weight-bold;
+            color: $bluish-black;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .info-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: $ghost-white;
+            cursor: help;
+            transition: all $transition-fast;
+
+            &:hover {
+                background: $pale-light-blue;
+                
+                svg {
+                    color: $blue-crayola;
+                }
+            }
+        }
+
+        .page-subtitle {
+            font-family: $font-family-body;
+            font-size: $font-size-base;
+            color: $smoky-gray;
+            margin: 0;
+            line-height: $line-height-relaxed;
+        }
+    }
+
+    // Page tooltip styling
+    .page-tooltip {
+        p {
+            margin-bottom: $space-3;
+            line-height: $line-height-relaxed;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: $space-4;
+            
+            li {
+                margin-bottom: $space-2;
+                line-height: $line-height-normal;
+                
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    // Actions row
+    .trunk-list-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: $space-3;
+        margin-bottom: $space-5;
+        flex-wrap: wrap;
+
+        .left-actions {
+            display: flex;
+            align-items: center;
+            gap: $space-2;
+
+            .refresh-btn {
+                color: $smoky-gray;
+                
+                &:hover {
+                    color: $blue-crayola;
+                    background: $pale-light-blue;
+                }
+            }
+        }
+
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: $space-3;
+        }
+
+        @include mobile {
+            flex-direction: column;
+            
+            .left-actions,
+            .right-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .config-reference-btn {
+            @include button-secondary;
+            border-color: #7B1FA2;
+            color: #7B1FA2;
+
+            &:hover {
+                background: rgba(#7B1FA2, 0.08);
+                border-color: #7B1FA2;
+                color: #7B1FA2;
+            }
+        }
+
+        .api-reference-btn {
+            @include button-secondary;
+        }
+
+        .create-trunk-btn {
+            @include button-primary;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    // Search Container - Simple search with hints
+    .search-container {
+        margin-bottom: $space-5;
+        padding: $space-5;
+        background: linear-gradient(135deg, $ghost-white 0%, rgba($blue-crayola, 0.03) 100%);
+        border-radius: $radius-xl;
+        border: 1px solid $grey;
+
+        .search-input {
+            width: 100%;
+            
+            .ant-input {
+                border-radius: $radius-lg;
+                font-size: $font-size-base;
+                padding: $space-3 $space-4;
+                
+                &::placeholder {
+                    color: $smoky-gray;
+                }
+            }
+            
+            .ant-input-affix-wrapper {
+                border-radius: $radius-lg;
+                border: 2px solid $grey;
+                transition: all $transition-fast;
+                
+                &:hover {
+                    border-color: $blue-crayola;
+                }
+                
+                &:focus,
+                &-focused {
+                    border-color: $blue-crayola;
+                    box-shadow: 0 0 0 3px rgba($blue-crayola, 0.1);
+                }
+            }
+        }
+
+        .search-hints {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: $space-2;
+            margin-top: $space-3;
+            
+            > span {
+                font-size: $font-size-xs;
+                color: $smoky-gray;
+                font-weight: $font-weight-medium;
+            }
+
+            .ant-tag {
+                margin: 0;
+                font-size: $font-size-xs;
+                background: $peace-white;
+                border: 1px solid $grey;
+                color: $smoky-gray;
+                cursor: default;
+            }
+        }
+
+        @include mobile {
+            padding: $space-4;
+            
+            .search-hints {
+                .ant-tag {
+                    font-size: 10px;
+                    padding: 0 $space-2;
+                }
+            }
+        }
+    }
+
+    // Results count
+    .results-count {
+        font-size: $font-size-sm;
+        color: $smoky-gray;
+        margin-bottom: $space-4;
+        font-weight: $font-weight-medium;
+        
+        .search-query {
+            color: $blue-crayola;
+            font-style: italic;
+        }
+    }
+    
+    // Delete trunk info in modal
+    .delete-trunk-info {
+        background: $ghost-white;
+        padding: $space-4;
+        border-radius: $radius-md;
+        
+        p {
+            margin: 0 0 $space-2 0;
+            font-size: $font-size-sm;
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
+            
+            strong {
+                color: $smoky-gray;
+                margin-right: $space-2;
+            }
+        }
+    }
+
+    // Trunk Table Container
+    .trunk-table-container {
+        @include card($padding: 0);
+        overflow: hidden;
+        margin-bottom: $space-5;
+    }
+
+    // Custom Table
+    .trunk-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        thead {
+            background: $white-smoke;
+            border-bottom: 2px solid $grey;
+
+            th {
+                padding: $space-4;
+                text-align: left;
+                font-family: $font-family-display;
+                font-size: $font-size-xs;
+                font-weight: $font-weight-semibold;
+                color: $smoky-gray;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+
+                .column-header-with-info {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: $space-2;
+
+                    .column-info-icon {
+                        opacity: 0.6;
+                        cursor: help;
+                        transition: opacity $transition-fast;
+
+                        &:hover {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid $grey;
+                transition: background $transition-fast;
+
+                &:hover {
+                    background: $ghost-white;
+                }
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+
+            td {
+                padding: $space-4;
+                font-size: $font-size-sm;
+                color: $bluish-black;
+                vertical-align: middle;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: $space-8;
+                color: $smoky-gray;
+                font-size: $font-size-base;
+            }
+        }
+    }
+
+    // Trunk name cell
+    .trunk-name-cell {
+        cursor: pointer;
+        padding: $space-2;
+        border-radius: $radius-md;
+        transition: all $transition-fast;
+        
+        &:hover {
+            background: rgba($blue-crayola, 0.05);
+        }
+
+        .trunk-name {
+            display: block;
+            color: $blue-crayola;
+            font-family: $font-family-display;
+            font-weight: $font-weight-semibold;
+            font-size: $font-size-sm;
+            margin-bottom: $space-1;
+        }
+
+        .trunk-id {
+            display: block;
+            font-family: $font-family-mono;
+            font-size: $font-size-xs;
+            color: $smoky-gray;
+        }
+    }
+
+    // Domain code
+    .domain-code {
+        font-family: $font-family-mono;
+        font-size: $font-size-xs;
+        background: $white-smoke;
+        padding: $space-1 $space-2;
+        border-radius: $radius-sm;
+        color: $dark-brown;
+    }
+
+    // URI cells
+    .uri-cell {
+        display: flex;
+        flex-direction: column;
+        gap: $space-2;
+
+        .uri-group {
+            display: flex;
+            align-items: center;
+            gap: $space-2;
+            flex-wrap: wrap;
+
+            .uri-label {
+                font-size: $font-size-xs;
+                color: $smoky-gray;
+                font-weight: $font-weight-medium;
+            }
+        }
+
+        .uri-tag {
+            font-family: $font-family-mono;
+            font-size: $font-size-xs;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .not-configured {
+            font-size: $font-size-xs;
+            color: $smoky-gray;
+            font-style: italic;
+        }
+    }
+
+    // Action buttons
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        gap: $space-2;
+
+        .edit-btn {
+            color: $blue-crayola;
+            font-size: $font-size-xs;
+            
+            &:hover {
+                background: $pale-light-blue;
+            }
+        }
+
+        .delete-btn {
+            color: $permanent-red;
+            
+            &:hover {
+                background: rgba($permanent-red, 0.1);
+            }
+        }
+    }
+
+    // Pagination
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        padding: $space-4;
+        
+        .ant-pagination {
+            .ant-pagination-item {
+                border-radius: $radius-md;
+                
+                &-active {
+                    background: $blue-crayola;
+                    border-color: $blue-crayola;
+                    
+                    a {
+                        color: white;
+                    }
+                }
+            }
+
+            .ant-pagination-prev,
+            .ant-pagination-next {
+                .ant-pagination-item-link {
+                    border-radius: $radius-md;
+                }
+            }
+        }
+    }
+
+    // Loading State
+    .exotrunk-loading-spinner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        gap: $space-4;
+        animation: fadeIn $transition-slow;
+    }
+
+    .exotrunk-message-loader {
+        font-family: $font-family-display;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-medium;
+        color: $smoky-gray;
+        animation: pulse 2s infinite;
+    }
+}
+
+// Delete modal
+.exotrunk-delete-modal-content {
+    animation: slideUp $transition-slow;
+    
+    .exotrunk-trunk-details {
+        background: $ghost-white;
+        border: 1px solid $grey;
+        border-radius: $radius-lg;
+        padding: $space-5;
+        margin: $space-4 0;
+
+        p {
+            margin-bottom: $space-3;
+            font-size: $font-size-base;
+            color: $dark-brown;
+            display: flex;
+            align-items: flex-start;
+            gap: $space-3;
+
+            strong {
+                min-width: 100px;
+                color: $smoky-gray;
+                font-weight: $font-weight-medium;
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .exotrunk-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: $space-3;
+        margin-top: $space-5;
+        padding-top: $space-4;
+        border-top: 1px solid $grey;
+    }
+}
+
+// Status badges (Ant Design Tags)
+.ant-tag {
+    font-family: $font-family-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: $space-1 $space-2;
+    border-radius: $radius-sm;
+    line-height: 1.4;
+}

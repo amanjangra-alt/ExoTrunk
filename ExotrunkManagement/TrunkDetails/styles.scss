@@ -1,0 +1,827 @@
+// =============================================================================
+// Trunk Details Styles - Figma-Quality Design
+// =============================================================================
+
+@import '../shared/styles/base.scss';
+
+.trunk-details-container {
+    @extend .exo-page;
+    animation: fadeIn $transition-normal;
+
+    .loading-state, .error-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+        gap: $space-4;
+        color: $smoky-gray;
+        animation: fadeIn $transition-slow;
+        
+        .ant-spin {
+            .ant-spin-dot-item {
+                background-color: $blue-crayola;
+            }
+        }
+    }
+
+    // Header
+    .trunk-header {
+        @include card;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: $space-5;
+        
+        @include mobile {
+            flex-direction: column;
+            gap: $space-4;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: flex-start;
+            gap: $space-4;
+
+            .back-btn {
+                @include button-ghost;
+                color: $smoky-gray;
+                
+                &:hover { 
+                    color: $blue-crayola;
+                    background: $pale-light-blue;
+                }
+            }
+
+            .trunk-info {
+                h1 {
+                    margin: 0 0 $space-2 0;
+                    font-family: $font-family-display;
+                    font-size: $font-size-xl;
+                    font-weight: $font-weight-bold;
+                    color: $bluish-black;
+                }
+                
+                .trunk-meta {
+                    display: flex;
+                    align-items: center;
+                    gap: $space-2;
+                    flex-wrap: wrap;
+                    
+                    code {
+                        background: $white-smoke;
+                        padding: $space-1 $space-2;
+                        border-radius: $radius-sm;
+                        font-family: $font-family-mono;
+                        font-size: $font-size-xs;
+                        color: $smoky-gray;
+                    }
+                    
+                    .copy-btn {
+                        @extend .exo-copy-btn;
+                        padding: $space-1;
+                    }
+                }
+            }
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: $space-3;
+            
+            @include mobile {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+        }
+    }
+
+    // Tabs Container
+    .trunk-tabs {
+        @include card($padding: 0);
+        overflow: hidden;
+
+        .ant-tabs-nav {
+            padding: 0 $space-5;
+            margin-bottom: 0;
+            background: $peace-white;
+            border-bottom: 1px solid $grey;
+            
+            .ant-tabs-tab {
+                padding: $space-4 $space-2;
+                margin: 0 $space-2;
+                font-family: $font-family-display;
+                font-size: $font-size-base;
+                font-weight: $font-weight-medium;
+                color: $smoky-gray;
+                transition: all $transition-fast;
+                
+                &:hover {
+                    color: $blue-crayola;
+                }
+                
+                &.ant-tabs-tab-active { 
+                    font-weight: $font-weight-semibold;
+                    
+                    .ant-tabs-tab-btn {
+                        color: $blue-crayola;
+                    }
+                }
+            }
+            
+            .ant-tabs-ink-bar {
+                background: $blue-crayola;
+                height: 3px;
+                border-radius: 3px 3px 0 0;
+            }
+        }
+        
+        .ant-tabs-content {
+            padding: $space-6;
+            
+            @include mobile {
+                padding: $space-4;
+            }
+        }
+    }
+
+    // Tab Content
+    .tab-content {
+        animation: slideUp $transition-normal;
+        
+        // Tab description
+        .tab-description {
+            font-family: $font-family-body;
+            font-size: $font-size-sm;
+            color: $smoky-gray;
+            margin-bottom: $space-5;
+            padding: $space-3 $space-4;
+            background: $ghost-white;
+            border-radius: $radius-md;
+            border-left: 3px solid $blue-crayola;
+            line-height: $line-height-relaxed;
+        }
+        
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: $space-5;
+            padding-bottom: $space-4;
+            border-bottom: 1px solid $grey;
+            
+            @include mobile {
+                flex-direction: column;
+                gap: $space-3;
+                align-items: flex-start;
+            }
+            
+            h4 {
+                margin: 0;
+                font-family: $font-family-display;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                color: $bluish-black;
+            }
+
+            .ant-btn {
+                @include button-primary;
+                padding: $space-2 $space-4;
+                font-size: $font-size-sm;
+                
+                @include mobile {
+                    width: 100%;
+                }
+            }
+        }
+
+        // Info Grid (Overview tab)
+        .info-grid {
+            .info-row {
+                display: flex;
+                padding: $space-4 0;
+                border-bottom: 1px solid $grey;
+                
+                @include mobile {
+                    flex-direction: column;
+                    gap: $space-2;
+                }
+                
+                &:last-child { 
+                    border-bottom: none; 
+                }
+                
+                .info-label {
+                    width: 160px;
+                    flex-shrink: 0;
+                    font-family: $font-family-display;
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-medium;
+                    color: $smoky-gray;
+                    display: flex;
+                    align-items: center;
+                    gap: $space-2;
+                    
+                    .field-info-icon {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: help;
+                        opacity: 0.7;
+                        transition: opacity $transition-fast;
+                        
+                        &:hover {
+                            opacity: 1;
+                        }
+                    }
+                    
+                    @include mobile {
+                        width: auto;
+                    }
+                }
+                
+                .info-value {
+                    flex: 1;
+                    font-family: $font-family-body;
+                    font-size: $font-size-base;
+                    color: $bluish-black;
+                    display: flex;
+                    align-items: center;
+                    gap: $space-2;
+                    
+                    &.code-value code {
+                        background: $white-smoke;
+                        padding: $space-1 $space-3;
+                        border-radius: $radius-md;
+                        font-family: $font-family-mono;
+                        font-size: $font-size-sm;
+                    }
+                    
+                    .copy-btn {
+                        @extend .exo-copy-btn;
+                    }
+                }
+            }
+        }
+
+        // Data List (Phone numbers, IPs, URIs tabs)
+        .data-list {
+            border: 1px solid $grey;
+            border-radius: $radius-lg;
+            overflow: hidden;
+            box-shadow: $shadow-xs;
+
+            .list-header {
+                display: flex;
+                padding: $space-3 $space-4;
+                background: $white-smoke;
+                border-bottom: 1px solid $grey;
+                
+                > div {
+                    font-family: $font-family-display;
+                    font-size: $font-size-xs;
+                    font-weight: $font-weight-semibold;
+                    color: $smoky-gray;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+            }
+            
+            .list-row {
+                display: flex;
+                align-items: center;
+                padding: $space-4;
+                border-bottom: 1px solid $grey;
+                transition: background $transition-fast;
+                
+                &:last-child { 
+                    border-bottom: none; 
+                }
+                
+                &:hover { 
+                    background: $ghost-white; 
+                }
+                
+                code {
+                    background: $white-smoke;
+                    padding: $space-2 $space-3;
+                    border-radius: $radius-md;
+                    font-family: $font-family-mono;
+                    font-size: $font-size-sm;
+                    color: $bluish-black;
+                }
+            }
+            
+            .col-number, .col-uri, .col-ip { 
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: $space-2;
+            }
+            
+            .col-mode, .col-transport, .col-mask { 
+                width: 120px;
+                flex-shrink: 0;
+                
+                @include mobile {
+                    width: 80px;
+                }
+            }
+            
+            .col-actions { 
+                width: 100px;
+                flex-shrink: 0;
+                display: flex;
+                justify-content: flex-end;
+                gap: $space-2;
+                
+                .ant-btn {
+                    @include button-ghost;
+                    padding: $space-2;
+                    
+                    &:hover {
+                        background: $pale-light-blue;
+                    }
+                    
+                    &.ant-btn-dangerous {
+                        color: $permanent-red;
+                        
+                        &:hover {
+                            background: rgba($permanent-red, 0.08);
+                        }
+                    }
+                }
+            }
+
+            .empty-list {
+                padding: $space-8;
+                text-align: center;
+                color: $smoky-gray;
+                font-family: $font-family-body;
+                
+                .empty-icon {
+                    font-size: 32px;
+                    margin-bottom: $space-3;
+                    opacity: 0.5;
+                }
+                
+                p {
+                    margin: 0;
+                    font-size: $font-size-base;
+                }
+            }
+        }
+
+        // Mode/Transport Badges
+        .mode-badge, .transport-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: $space-1 $space-3;
+            border-radius: $radius-sm;
+            font-family: $font-family-display;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            
+            &.pstn {
+                background: $pale-light-blue;
+                color: $blue-crayola;
+            }
+            
+            &.flow {
+                background: $pastelgreen;
+                color: $green-web;
+            }
+            
+            &.udp {
+                background: $pastelyellow;
+                color: $chocolate-brown;
+            }
+            
+            &.tcp {
+                background: $pale-light-blue;
+                color: $blue-crayola;
+            }
+            
+            &.tls {
+                background: $pastelgreen;
+                color: $green-web;
+            }
+        }
+
+        // Settings Tab
+        .settings-list {
+            .setting-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: $space-4;
+                border: 1px solid $grey;
+                border-radius: $radius-lg;
+                margin-bottom: $space-3;
+                transition: all $transition-fast;
+                
+                &:hover {
+                    background: $ghost-white;
+                    box-shadow: $shadow-sm;
+                }
+                
+                .setting-info {
+                    .setting-name {
+                        font-family: $font-family-display;
+                        font-size: $font-size-base;
+                        font-weight: $font-weight-semibold;
+                        color: $bluish-black;
+                        margin-bottom: $space-1;
+                    }
+                    
+                    .setting-value {
+                        font-family: $font-family-mono;
+                        font-size: $font-size-sm;
+                        color: $smoky-gray;
+                    }
+                }
+                
+                .setting-actions {
+                    display: flex;
+                    gap: $space-2;
+                }
+            }
+        }
+
+        // Credentials Tab
+        .credentials-card {
+            @include card;
+            max-width: 500px;
+            
+            .credential-row {
+                display: flex;
+                align-items: center;
+                padding: $space-4 0;
+                border-bottom: 1px solid $grey;
+                
+                &:last-child {
+                    border-bottom: none;
+                }
+                
+                .credential-label {
+                    width: 120px;
+                    font-family: $font-family-display;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-medium;
+                    color: $smoky-gray;
+                }
+                
+                .credential-value {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    gap: $space-2;
+                    
+                    code {
+                        background: $white-smoke;
+                        padding: $space-2 $space-3;
+                        border-radius: $radius-md;
+                        font-family: $font-family-mono;
+                        font-size: $font-size-sm;
+                    }
+                    
+                    .copy-btn {
+                        @extend .exo-copy-btn;
+                    }
+                }
+            }
+        }
+        
+        // Termination & Origination Tabs
+        &.termination-tab,
+        &.origination-tab,
+        &.phone-numbers-tab {
+            .config-card {
+                margin-bottom: $space-5;
+                
+                .ant-card-head {
+                    background: $ghost-white;
+                    border-bottom: 1px solid $grey;
+                    
+                    .ant-card-head-title {
+                        font-family: $font-family-display;
+                        font-weight: $font-weight-semibold;
+                        color: $bluish-black;
+                    }
+                }
+                
+                .ant-card-body {
+                    padding: $space-5;
+                }
+                
+                .section-description {
+                    font-size: $font-size-sm;
+                    color: $smoky-gray;
+                    margin-bottom: $space-4;
+                    line-height: $line-height-relaxed;
+                }
+            }
+            
+            .ant-divider {
+                margin: $space-4 0;
+            }
+        }
+
+        // Overview Tab - Enhanced Configuration Summary
+        &.overview-tab {
+            .overview-card {
+                margin-bottom: $space-5;
+                border-radius: $radius-lg;
+                border: 1px solid $grey;
+
+                .ant-card-head {
+                    background: $ghost-white;
+                    border-bottom: 1px solid $grey;
+                    padding: $space-3 $space-5;
+
+                    .ant-card-head-title {
+                        font-family: $font-family-display;
+                        font-weight: $font-weight-semibold;
+                        color: $bluish-black;
+                        font-size: $font-size-base;
+                    }
+                }
+
+                .ant-card-body {
+                    padding: $space-5;
+                }
+
+                &.termination-summary {
+                    border-left: 4px solid $orange;
+                }
+
+                &.origination-summary {
+                    border-left: 4px solid $blue-crayola;
+                }
+            }
+
+            .config-summary-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: $space-5;
+
+                @include mobile {
+                    grid-template-columns: 1fr;
+                }
+
+                .summary-item {
+                    .summary-label {
+                        font-family: $font-family-display;
+                        font-size: $font-size-xs;
+                        font-weight: $font-weight-semibold;
+                        color: $smoky-gray;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: $space-2;
+                    }
+
+                    .summary-value {
+                        font-size: $font-size-base;
+                        color: $bluish-black;
+                        margin-bottom: $space-1;
+
+                        &.uri-box {
+                            background: $ghost-white;
+                            padding: $space-2 $space-3;
+                            border-radius: $radius-md;
+                            border: 1px solid $grey;
+                        }
+
+                        .ip-count {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: $space-1;
+                        }
+                    }
+
+                    .summary-help {
+                        font-size: $font-size-xs;
+                        color: $smoky-gray;
+                        line-height: $line-height-relaxed;
+                    }
+                }
+            }
+        }
+        
+        // Config Reference Tab
+        &.config-reference {
+            .ant-collapse {
+                background: transparent;
+                border: none;
+                
+                .ant-collapse-item {
+                    border: 1px solid $grey;
+                    border-radius: $radius-lg !important;
+                    margin-bottom: $space-4;
+                    overflow: hidden;
+                    
+                    .ant-collapse-header {
+                        background: $white-smoke;
+                        font-family: $font-family-display;
+                        font-weight: $font-weight-semibold;
+                        padding: $space-4 $space-5;
+                    }
+                    
+                    .ant-collapse-content {
+                        border-top: 1px solid $grey;
+                        
+                        .ant-collapse-content-box {
+                            padding: $space-5;
+                        }
+                    }
+                }
+            }
+            
+            .config-table {
+                width: 100%;
+                border-collapse: collapse;
+                
+                th, td {
+                    padding: $space-3 $space-4;
+                    text-align: left;
+                    border-bottom: 1px solid $grey;
+                }
+                
+                th {
+                    background: $ghost-white;
+                    font-family: $font-family-display;
+                    font-size: $font-size-xs;
+                    font-weight: $font-weight-semibold;
+                    color: $smoky-gray;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+                
+                td {
+                    font-size: $font-size-sm;
+                    
+                    code {
+                        background: $white-smoke;
+                        padding: $space-1 $space-2;
+                        border-radius: $radius-sm;
+                        font-family: $font-family-mono;
+                        font-size: $font-size-xs;
+                    }
+                }
+                
+                tr:last-child td {
+                    border-bottom: none;
+                }
+            }
+            
+            .docs-list {
+                display: flex;
+                flex-direction: column;
+                gap: $space-3;
+                
+                .doc-link {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: $space-3 $space-4;
+                    background: $ghost-white;
+                    border-radius: $radius-md;
+                    color: $blue-crayola;
+                    font-family: $font-family-display;
+                    font-weight: $font-weight-medium;
+                    text-decoration: none;
+                    transition: all $transition-fast;
+                    
+                    &:hover {
+                        background: $pale-light-blue;
+                        transform: translateX(4px);
+                    }
+                }
+            }
+        }
+    }
+
+    // Status Badge
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: $space-1 $space-3;
+        border-radius: $radius-sm;
+        font-family: $font-family-display;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        
+        &.active {
+            background: $pastelgreen;
+            color: $green-web;
+        }
+        
+        &.inactive {
+            background: rgba($permanent-red, 0.1);
+            color: $permanent-red;
+        }
+        
+        &.pending {
+            background: $pastelyellow;
+            color: $chocolate-brown;
+        }
+    }
+}
+
+// Modal styles
+.trunk-details-modal {
+    .ant-modal-content {
+        border-radius: $radius-xl;
+        overflow: hidden;
+    }
+    
+    .ant-modal-header {
+        padding: $space-5 $space-6;
+        border-bottom: 1px solid $grey;
+        
+        .ant-modal-title {
+            font-family: $font-family-display;
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $bluish-black;
+        }
+    }
+    
+    .ant-modal-body {
+        padding: $space-6;
+    }
+    
+    .ant-modal-footer {
+        padding: $space-4 $space-6;
+        border-top: 1px solid $grey;
+        display: flex;
+        justify-content: flex-end;
+        gap: $space-3;
+        
+        .ant-btn {
+            @include button-base;
+            padding: $space-3 $space-5;
+            
+            &.ant-btn-default {
+                @include button-secondary;
+            }
+            
+            &.ant-btn-primary {
+                @include button-primary;
+            }
+        }
+    }
+    
+    .modal-form {
+        .form-field {
+            margin-bottom: $space-5;
+            
+            label {
+                display: block;
+                margin-bottom: $space-2;
+                font-family: $font-family-display;
+                font-size: $font-size-base;
+                font-weight: $font-weight-medium;
+                color: $bluish-black;
+            }
+            
+            .ant-input,
+            .ant-select-selector {
+                @include input-base;
+            }
+        }
+    }
+    
+    .form-group {
+        margin-bottom: $space-4;
+        
+        label {
+            display: block;
+            margin-bottom: $space-2;
+            font-family: $font-family-display;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-medium;
+            color: $bluish-black;
+            
+            .required {
+                color: $permanent-red;
+                margin-left: $space-1;
+            }
+        }
+        
+        .ant-input,
+        .ant-select {
+            width: 100%;
+        }
+    }
+    
+    .form-help {
+        margin-top: $space-2;
+        font-size: $font-size-xs;
+        color: $smoky-gray;
+        line-height: $line-height-relaxed;
+    }
+}

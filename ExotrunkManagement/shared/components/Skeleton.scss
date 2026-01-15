@@ -1,0 +1,201 @@
+// Skeleton Loading Styles
+@keyframes skeleton-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.skeleton-line {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+// Table Skeleton
+.skeleton-table {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.skeleton-table-header {
+    display: flex;
+    background: #fafafa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 16px;
+
+    .skeleton-header-cell {
+        flex: 1;
+    }
+}
+
+.skeleton-table-body {
+    .skeleton-table-row {
+        display: flex;
+        padding: 14px 16px;
+        border-bottom: 1px solid #f5f5f5;
+        gap: 16px;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .skeleton-cell {
+        flex: 1;
+    }
+}
+
+// Card Skeleton
+.skeleton-card {
+    .skeleton-card-body {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+// Info Grid Skeleton
+.skeleton-info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .skeleton-info-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 12px 16px;
+        background: #fafafa;
+        border-radius: 8px;
+
+        .skeleton-line {
+            margin-bottom: 0;
+        }
+    }
+}
+
+// Header Skeleton
+.skeleton-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 24px;
+
+    .skeleton-header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .skeleton-header-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+// Tabs Skeleton
+.skeleton-tabs {
+    .skeleton-tab-list {
+        display: flex;
+        gap: 24px;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+
+        .skeleton-line {
+            margin-bottom: 0;
+        }
+    }
+
+    .skeleton-tab-content {
+        padding: 16px 0;
+    }
+}
+
+// List Skeleton
+.skeleton-list {
+    .skeleton-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        .skeleton-line {
+            margin-bottom: 0;
+        }
+    }
+
+    .skeleton-list-body {
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .skeleton-list-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #f5f5f5;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .skeleton-line {
+            margin-bottom: 0;
+
+            &:first-child {
+                flex: 1;
+            }
+        }
+    }
+}
+
+// Form Skeleton
+.skeleton-form {
+    .skeleton-form-field {
+        margin-bottom: 20px;
+
+        .skeleton-line:first-child {
+            margin-bottom: 8px;
+        }
+    }
+
+    .skeleton-form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 24px;
+
+        .skeleton-line {
+            margin-bottom: 0;
+        }
+    }
+}
+
+// Page Skeletons
+.trunk-details-skeleton,
+.trunk-list-skeleton {
+    padding: 20px;
+    min-height: 400px;
+}
+
+.skeleton-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    .skeleton-line {
+        margin-bottom: 0;
+    }
+}
+

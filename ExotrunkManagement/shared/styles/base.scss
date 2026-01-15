@@ -1,0 +1,930 @@
+// =============================================================================
+// ExoTrunk Design System - Base Styles
+// Figma-Quality Design Implementation
+// =============================================================================
+
+@import '../../../../../../../libs/uinix/src/colors.scss';
+
+// =============================================================================
+// DESIGN TOKENS
+// =============================================================================
+
+// Spacing Scale (8px Grid)
+$space-0: 0;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-7: 32px;
+$space-8: 40px;
+$space-9: 48px;
+$space-10: 64px;
+
+// Typography Scale
+$font-family-display: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-family-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-family-mono: 'SF Mono', 'Fira Code', Consolas, monospace;
+
+$font-size-xs: 11px;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 15px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-2xl: 20px;
+$font-size-3xl: 24px;
+$font-size-4xl: 28px;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// Border Radius
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+$radius-2xl: 16px;
+$radius-pill: 9999px;
+
+// Shadows (Figma-style elevation)
+$shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.10);
+$shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.12);
+$shadow-focus: 0 0 0 3px rgba($blue-crayola, 0.15);
+$shadow-error-focus: 0 0 0 3px rgba($permanent-red, 0.15);
+
+// Transitions
+$transition-fast: 0.15s ease;
+$transition-normal: 0.2s ease;
+$transition-slow: 0.3s ease;
+$transition-spring: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// Z-Index Scale
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal: 300;
+$z-tooltip: 400;
+
+// =============================================================================
+// BREAKPOINTS
+// =============================================================================
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+@mixin mobile {
+  @media (max-width: #{$breakpoint-md - 1px}) { @content; }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-md) and (max-width: #{$breakpoint-lg - 1px}) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-lg) { @content; }
+}
+
+@mixin large-desktop {
+  @media (min-width: $breakpoint-xl) { @content; }
+}
+
+// =============================================================================
+// MIXINS
+// =============================================================================
+
+// Card mixin
+@mixin card($padding: $space-6) {
+  background: $peace-white;
+  border: 1px solid rgba($bluish-black, 0.08);
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  padding: $padding;
+}
+
+// Button base
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-family: $font-family-display;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-base;
+  line-height: 1;
+  border-radius: $radius-pill;
+  padding: $space-3 $space-5;
+  cursor: pointer;
+  transition: all $transition-normal;
+  border: none;
+  outline: none;
+  
+  &:focus-visible {
+    box-shadow: $shadow-focus;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Primary button
+@mixin button-primary {
+  @include button-base;
+  background: $blue-crayola;
+  color: $peace-white;
+  box-shadow: $shadow-sm, 0 2px 4px rgba($blue-crayola, 0.2);
+  
+  &:hover:not(:disabled) {
+    background: darken($blue-crayola, 8%);
+    transform: translateY(-1px);
+    box-shadow: $shadow-md, 0 4px 8px rgba($blue-crayola, 0.25);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-xs;
+  }
+}
+
+// Secondary button
+@mixin button-secondary {
+  @include button-base;
+  background: $peace-white;
+  color: $blue-crayola;
+  border: 1.5px solid $blue-crayola;
+  
+  &:hover:not(:disabled) {
+    background: $pale-light-blue;
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm;
+  }
+}
+
+// Ghost button
+@mixin button-ghost {
+  @include button-base;
+  background: transparent;
+  color: $smoky-gray;
+  padding: $space-2;
+  border-radius: $radius-md;
+  
+  &:hover:not(:disabled) {
+    background: $ghost-white;
+    color: $blue-crayola;
+  }
+}
+
+// Danger button
+@mixin button-danger {
+  @include button-base;
+  background: transparent;
+  color: $permanent-red;
+  border: 1.5px solid $permanent-red;
+  
+  &:hover:not(:disabled) {
+    background: $permanent-red;
+    color: $peace-white;
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm, 0 4px 8px rgba($permanent-red, 0.2);
+  }
+}
+
+// Input mixin
+@mixin input-base {
+  font-family: $font-family-body;
+  font-size: $font-size-base;
+  padding: $space-3 $space-4;
+  border: 1.5px solid rgba($bluish-black, 0.12);
+  border-radius: $radius-md;
+  background: $peace-white;
+  color: $bluish-black;
+  transition: all $transition-fast;
+  
+  &::placeholder {
+    color: $smoky-gray;
+  }
+  
+  &:hover:not(:disabled) {
+    border-color: rgba($bluish-black, 0.25);
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $blue-crayola;
+    box-shadow: $shadow-focus;
+  }
+  
+  &:disabled {
+    background: $ghost-white;
+    cursor: not-allowed;
+  }
+}
+
+// Badge mixin
+@mixin badge($bg, $color) {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-1 $space-2;
+  background: $bg;
+  color: $color;
+  font-family: $font-family-display;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: $radius-sm;
+  line-height: 1;
+}
+
+// Table header
+@mixin table-header {
+  font-family: $font-family-display;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: $smoky-gray;
+  background: $white-smoke;
+  padding: $space-3 $space-4;
+  border-bottom: 1px solid $grey;
+}
+
+// =============================================================================
+// TYPOGRAPHY CLASSES
+// =============================================================================
+
+.text-display-lg {
+  font-family: $font-family-display;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $bluish-black;
+}
+
+.text-display {
+  font-family: $font-family-display;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $bluish-black;
+}
+
+.text-heading {
+  font-family: $font-family-display;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $dark-brown;
+}
+
+.text-subheading {
+  font-family: $font-family-display;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-normal;
+  color: $dark-brown;
+}
+
+.text-body {
+  font-family: $font-family-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $dark-brown;
+}
+
+.text-body-sm {
+  font-family: $font-family-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $smoky-gray;
+}
+
+.text-caption {
+  font-family: $font-family-body;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  color: $smoky-gray;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.text-mono {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+// =============================================================================
+// UTILITY CLASSES
+// =============================================================================
+
+// Flex utilities
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.gap-1 { gap: $space-1; }
+.gap-2 { gap: $space-2; }
+.gap-3 { gap: $space-3; }
+.gap-4 { gap: $space-4; }
+.gap-6 { gap: $space-6; }
+
+// Spacing utilities
+.p-0 { padding: 0; }
+.p-4 { padding: $space-4; }
+.p-6 { padding: $space-6; }
+.px-4 { padding-left: $space-4; padding-right: $space-4; }
+.py-3 { padding-top: $space-3; padding-bottom: $space-3; }
+.m-0 { margin: 0; }
+.mb-2 { margin-bottom: $space-2; }
+.mb-4 { margin-bottom: $space-4; }
+.mb-6 { margin-bottom: $space-6; }
+.mt-4 { margin-top: $space-4; }
+
+// Border utilities
+.rounded-md { border-radius: $radius-md; }
+.rounded-lg { border-radius: $radius-lg; }
+.rounded-xl { border-radius: $radius-xl; }
+
+// Shadow utilities
+.shadow-sm { box-shadow: $shadow-sm; }
+.shadow-md { box-shadow: $shadow-md; }
+
+// Animation utilities
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(8px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn $transition-normal;
+}
+
+.animate-slideUp {
+  animation: slideUp $transition-slow;
+}
+
+// =============================================================================
+// COMPONENT STYLES
+// =============================================================================
+
+// Page Container
+.exo-page {
+  padding: $space-6;
+  background: $ghost-white;
+  min-height: calc(100vh - 64px);
+  
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+// Page Header
+.exo-page-header {
+  @include card;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-5;
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $space-4;
+    align-items: flex-start;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    
+    .back-btn {
+      @include button-ghost;
+    }
+    
+    .header-info {
+      h1 {
+        font-family: $font-family-display;
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $bluish-black;
+        margin: 0 0 $space-1 0;
+        line-height: $line-height-tight;
+      }
+      
+      p {
+        font-family: $font-family-body;
+        font-size: $font-size-base;
+        color: $smoky-gray;
+        margin: 0;
+      }
+    }
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    
+    @include mobile {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// Content Card
+.exo-card {
+  @include card;
+  
+  &--flush {
+    padding: 0;
+    
+    .card-header {
+      padding: $space-4 $space-6;
+      border-bottom: 1px solid $grey;
+    }
+    
+    .card-body {
+      padding: $space-6;
+    }
+  }
+}
+
+// Status Badge
+.exo-status {
+  @include badge($pastelgreen, $green-web);
+  
+  &--active { @include badge($pastelgreen, $green-web); }
+  &--inactive { @include badge(rgba($permanent-red, 0.1), $permanent-red); }
+  &--pending { @include badge($pastelyellow, $chocolate-brown); }
+  &--info { @include badge($pale-light-blue, $blue-crayola); }
+}
+
+// Method Badge (API Reference)
+.exo-method {
+  padding: $space-1 $space-3;
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  border-radius: $radius-sm;
+  min-width: 60px;
+  text-align: center;
+  
+  &--get { background: #61AFFE; color: white; }
+  &--post { background: #49CC90; color: white; }
+  &--put { background: #FCA130; color: white; }
+  &--delete { background: #F93E3E; color: white; }
+  &--patch { background: #50E3C2; color: white; }
+}
+
+// Code block
+.exo-code {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  background: $white-smoke;
+  padding: $space-1 $space-2;
+  border-radius: $radius-sm;
+  color: $dark-brown;
+  border: 1px solid $grey;
+}
+
+// Empty State
+.exo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-10 $space-6;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: $space-4;
+    opacity: 0.5;
+  }
+  
+  .empty-title {
+    font-family: $font-family-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $dark-brown;
+    margin-bottom: $space-2;
+  }
+  
+  .empty-desc {
+    font-size: $font-size-base;
+    color: $smoky-gray;
+    margin-bottom: $space-6;
+    max-width: 400px;
+  }
+}
+
+// Loading Skeleton
+.exo-skeleton {
+  background: linear-gradient(
+    90deg,
+    $ghost-white 25%,
+    $white-smoke 50%,
+    $ghost-white 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: $radius-md;
+  
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  &--text {
+    height: 16px;
+    width: 60%;
+    margin-bottom: $space-2;
+  }
+  
+  &--title {
+    height: 24px;
+    width: 40%;
+    margin-bottom: $space-4;
+  }
+  
+  &--card {
+    height: 120px;
+    width: 100%;
+    margin-bottom: $space-4;
+  }
+}
+
+// Copy Button
+.exo-copy-btn {
+  @include button-ghost;
+  padding: $space-1;
+  color: $smoky-gray;
+  
+  &:hover {
+    color: $blue-crayola;
+    background: $pale-light-blue;
+  }
+  
+  &--copied {
+    color: $green-web;
+  }
+}
+
+// Info Bar
+.exo-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-7;
+  padding: $space-4 $space-6;
+  background: $white-smoke;
+  border-radius: $radius-lg;
+  border: 1px solid $grey;
+  
+  @include mobile {
+    gap: $space-4;
+    padding: $space-3 $space-4;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    
+    .info-label {
+      font-family: $font-family-display;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: $smoky-gray;
+    }
+    
+    .info-value {
+      font-family: $font-family-mono;
+      font-size: $font-size-sm;
+      background: $peace-white;
+      padding: $space-1 $space-3;
+      border-radius: $radius-sm;
+      border: 1px solid $grey;
+      color: $dark-brown;
+    }
+    
+    .info-badge {
+      padding: $space-1 $space-3;
+      background: $pale-light-blue;
+      color: $blue-crayola;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      border-radius: $radius-sm;
+    }
+  }
+}
+
+// Tabs Override
+.exo-tabs {
+  .ant-tabs-nav {
+    padding: 0 $space-5;
+    margin-bottom: 0;
+    background: $peace-white;
+    border-bottom: 1px solid $grey;
+    
+    &::before {
+      display: none;
+    }
+    
+    .ant-tabs-tab {
+      padding: $space-4 $space-2;
+      margin: 0 $space-2;
+      font-family: $font-family-display;
+      font-size: $font-size-base;
+      font-weight: $font-weight-medium;
+      color: $smoky-gray;
+      transition: all $transition-fast;
+      
+      &:hover {
+        color: $blue-crayola;
+      }
+      
+      &.ant-tabs-tab-active {
+        font-weight: $font-weight-semibold;
+        
+        .ant-tabs-tab-btn {
+          color: $blue-crayola;
+        }
+      }
+    }
+    
+    .ant-tabs-ink-bar {
+      background: $blue-crayola;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+    }
+  }
+  
+  .ant-tabs-content-holder {
+    padding: $space-6;
+    
+    @include mobile {
+      padding: $space-4;
+    }
+  }
+}
+
+// Table Override
+.exo-table {
+  .ant-table {
+    border-radius: $radius-lg;
+    border: 1px solid $grey;
+    overflow: hidden;
+    
+    .ant-table-thead > tr > th {
+      @include table-header;
+    }
+    
+    .ant-table-tbody > tr {
+      transition: background $transition-fast;
+      
+      > td {
+        padding: $space-4;
+        font-size: $font-size-base;
+        color: $dark-brown;
+        border-bottom: 1px solid $grey;
+        vertical-align: middle;
+      }
+      
+      &:hover > td {
+        background: $ghost-white;
+      }
+      
+      &:last-child > td {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+// Form Field
+.exo-field {
+  margin-bottom: $space-5;
+  
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-bottom: $space-2;
+    
+    .label-text {
+      font-family: $font-family-display;
+      font-size: $font-size-base;
+      font-weight: $font-weight-medium;
+      color: $dark-brown;
+    }
+    
+    .required {
+      color: $permanent-red;
+      font-weight: $font-weight-bold;
+    }
+    
+    .optional {
+      font-size: $font-size-xs;
+      color: $smoky-gray;
+      font-weight: $font-weight-normal;
+    }
+    
+    .info-icon {
+      color: $smoky-gray;
+      cursor: help;
+      
+      &:hover {
+        color: $blue-crayola;
+      }
+    }
+  }
+  
+  .field-hint {
+    margin-top: $space-2;
+    font-size: $font-size-sm;
+    color: $smoky-gray;
+  }
+  
+  .field-error {
+    margin-top: $space-2;
+    font-size: $font-size-sm;
+    color: $permanent-red;
+  }
+  
+  .ant-input,
+  .ant-select-selector {
+    @include input-base;
+  }
+  
+  &--error {
+    .ant-input,
+    .ant-select-selector {
+      border-color: $permanent-red !important;
+      
+      &:focus {
+        box-shadow: $shadow-error-focus;
+      }
+    }
+  }
+}
+
+// Button variants
+.exo-btn {
+  &--primary { @include button-primary; }
+  &--secondary { @include button-secondary; }
+  &--ghost { @include button-ghost; }
+  &--danger { @include button-danger; }
+  
+  &--sm {
+    padding: $space-2 $space-3;
+    font-size: $font-size-sm;
+  }
+  
+  &--lg {
+    padding: $space-4 $space-6;
+    font-size: $font-size-lg;
+  }
+}
+
+// Modal Override
+.exo-modal {
+  .ant-modal-content {
+    border-radius: $radius-xl;
+    overflow: hidden;
+    box-shadow: $shadow-xl;
+  }
+  
+  .ant-modal-header {
+    padding: $space-5 $space-6;
+    border-bottom: 1px solid $grey;
+    
+    .ant-modal-title {
+      font-family: $font-family-display;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $bluish-black;
+    }
+  }
+  
+  .ant-modal-body {
+    padding: $space-6;
+  }
+  
+  .ant-modal-footer {
+    padding: $space-4 $space-6;
+    border-top: 1px solid $grey;
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-3;
+    
+    .ant-btn {
+      @include button-base;
+      
+      &.ant-btn-default {
+        @include button-secondary;
+      }
+      
+      &.ant-btn-primary {
+        @include button-primary;
+      }
+      
+      &.ant-btn-dangerous {
+        @include button-danger;
+      }
+    }
+  }
+}
+
+// Alert Override
+.exo-alert {
+  border-radius: $radius-lg;
+  padding: $space-4 $space-5;
+  
+  &.ant-alert-info {
+    background: $pale-light-blue;
+    border: 1px solid rgba($blue-crayola, 0.2);
+    
+    .ant-alert-icon {
+      color: $blue-crayola;
+    }
+  }
+  
+  &.ant-alert-success {
+    background: $pastelgreen;
+    border: 1px solid rgba($green-web, 0.2);
+    
+    .ant-alert-icon {
+      color: $green-web;
+    }
+  }
+  
+  &.ant-alert-warning {
+    background: $pastelyellow;
+    border: 1px solid rgba($chocolate-brown, 0.2);
+    
+    .ant-alert-icon {
+      color: $chocolate-brown;
+    }
+  }
+  
+  &.ant-alert-error {
+    background: rgba($permanent-red, 0.06);
+    border: 1px solid rgba($permanent-red, 0.2);
+    
+    .ant-alert-icon {
+      color: $permanent-red;
+    }
+  }
+  
+  .ant-alert-message {
+    font-family: $font-family-display;
+    font-weight: $font-weight-semibold;
+    color: $dark-brown;
+  }
+  
+  .ant-alert-description {
+    font-size: $font-size-base;
+    color: $smoky-gray;
+  }
+}
+
